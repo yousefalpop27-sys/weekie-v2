@@ -1,0 +1,16 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+      - run: cargo +stable-x86_64-pc-windows-gnu build --release
+        working-directory: source
+      - run: copy source\target\release\weekly-planner.exe weekie.exe
+        shell: cmd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekie
+          path: weekie.exe
